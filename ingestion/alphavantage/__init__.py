@@ -1,0 +1,1 @@
+# AlphaVantage Kafka ingestion module

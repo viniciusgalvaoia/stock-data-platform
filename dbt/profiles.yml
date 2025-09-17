@@ -1,0 +1,31 @@
+# Example profiles.yml for Snowflake connection
+# Copy this to ~/.dbt/profiles.yml and update with your Snowflake credentials
+
+stock_data_platform:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: your_account.region.cloud
+      user: your_username
+      password: your_password
+      role: SYSADMIN
+      database: STOCK_DATA
+      warehouse: COMPUTE_WH
+      schema: staging
+      threads: 4
+      client_session_keep_alive: False
+      query_tag: dbt_stock_data_platform
+    
+    prod:
+      type: snowflake
+      account: your_account.region.cloud
+      user: your_username
+      password: your_password
+      role: SYSADMIN
+      database: STOCK_DATA
+      warehouse: COMPUTE_WH
+      schema: staging
+      threads: 8
+      client_session_keep_alive: False
+      query_tag: dbt_stock_data_platform_prod

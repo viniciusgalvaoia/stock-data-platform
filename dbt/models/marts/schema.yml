@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: dim_symbols
+    description: "Dimension table for stock and crypto symbols"
+    columns:
+      - name: symbol
+        description: "Stock or crypto symbol"
+        tests:
+          - unique
+          - not_null
+      - name: symbol_type
+        description: "Type of symbol (stock, crypto)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['stock', 'crypto']
+      - name: first_seen_date
+        description: "Date when symbol was first seen in data"
+      - name: last_seen_date
+        description: "Date when symbol was last seen in data"
+      - name: data_sources
+        description: "Array of data sources that provide data for this symbol"
+      - name: is_active
+        description: "Whether symbol is currently active"
+        tests:
+          - not_null
+  
+  - name: fact_news_sentiment
+    description: "Fact table for news sentiment analysis"
+    columns:
+      - name: news_id
+        description: "Unique identifier for news article"
+        tests:
+          - unique
+          - not_null
+      - name: symbol
+        description: "Stock or crypto symbol"
+        tests:
+          - not_null
+      - name: published_date
+        description: "Date when article was published"
+        tests:
+          - not_null
+      - name: sentiment_score
+        description: "Sentiment score (-1 to 1)"
+      - name: sentiment_label
+        description: "Sentiment label (positive, negative, neutral)"
+      - name: confidence
+        description: "Confidence score for sentiment analysis"
+      - name: source
+        description: "News source"
+        tests:
+          - not_null
+  
+  - name: fact_price_movements
+    description: "Fact table for price movements and technical indicators"
+    columns:
+      - name: symbol
+        description: "Stock or crypto symbol"
+        tests:
+          - not_null
+      - name: price_date
+        description: "Date of price data"
+        tests:
+          - not_null
+      - name: open_price
+        description: "Opening price"
+        tests:
+          - not_null
+      - name: high_price
+        description: "High price"
+        tests:
+          - not_null
+      - name: low_price
+        description: "Low price"
+        tests:
+          - not_null
+      - name: close_price
+        description: "Closing price"
+        tests:
+          - not_null
+      - name: volume
+        description: "Trading volume"
+        tests:
+          - not_null
+      - name: price_change_percent
+        description: "Price change percentage"
+      - name: volatility_percent
+        description: "Volatility percentage"
+      - name: rsi
+        description: "Relative Strength Index"
+      - name: macd
+        description: "MACD value"
+      - name: sma_20
+        description: "20-day Simple Moving Average"
+      - name: ema_20
+        description: "20-day Exponential Moving Average"

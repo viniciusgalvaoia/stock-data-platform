@@ -1,0 +1,202 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data from various ingestion sources"
+    tables:
+      - name: news_articles
+        description: "News articles from EODHD, CoinDesk, and CoinTelegraph"
+        columns:
+          - name: id
+            description: "Unique article identifier"
+            tests:
+              - unique
+              - not_null
+          - name: title
+            description: "Article title"
+            tests:
+              - not_null
+          - name: content
+            description: "Article content"
+          - name: summary
+            description: "Article summary"
+          - name: url
+            description: "Article URL"
+          - name: published_at
+            description: "Article publication timestamp"
+            tests:
+              - not_null
+          - name: source
+            description: "News source (eodhd, coindesk, cointelegraph)"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['eodhd', 'coindesk', 'cointelegraph']
+          - name: symbols
+            description: "Array of stock/crypto symbols mentioned in the article"
+          - name: sentiment
+            description: "Sentiment score if available"
+          - name: category
+            description: "Article category"
+          - name: author
+            description: "Article author"
+          - name: tags
+            description: "Array of article tags"
+          - name: ingested_at
+            description: "Timestamp when article was ingested"
+            tests:
+              - not_null
+      
+      - name: stock_prices
+        description: "Stock price data from Twelve Data API"
+        columns:
+          - name: symbol
+            description: "Stock symbol"
+            tests:
+              - not_null
+          - name: datetime
+            description: "Price timestamp"
+            tests:
+              - not_null
+          - name: open
+            description: "Opening price"
+            tests:
+              - not_null
+          - name: high
+            description: "High price"
+            tests:
+              - not_null
+          - name: low
+            description: "Low price"
+            tests:
+              - not_null
+          - name: close
+            description: "Closing price"
+            tests:
+              - not_null
+          - name: volume
+            description: "Trading volume"
+            tests:
+              - not_null
+          - name: data_type
+            description: "Type of data (price)"
+          - name: source
+            description: "Data source (twelve_data)"
+          - name: ingested_at
+            description: "Timestamp when data was ingested"
+            tests:
+              - not_null
+      
+      - name: technical_indicators
+        description: "Technical indicators from Twelve Data API"
+        columns:
+          - name: symbol
+            description: "Stock symbol"
+            tests:
+              - not_null
+          - name: datetime
+            description: "Indicator timestamp"
+            tests:
+              - not_null
+          - name: indicator
+            description: "Indicator type (sma, ema, rsi, macd, etc.)"
+            tests:
+              - not_null
+          - name: value
+            description: "Indicator value"
+          - name: macd
+            description: "MACD value"
+          - name: macd_signal
+            description: "MACD signal value"
+          - name: macd_histogram
+            description: "MACD histogram value"
+          - name: bb_upper
+            description: "Bollinger Bands upper value"
+          - name: bb_middle
+            description: "Bollinger Bands middle value"
+          - name: bb_lower
+            description: "Bollinger Bands lower value"
+          - name: stoch_k
+            description: "Stochastic %K value"
+          - name: stoch_d
+            description: "Stochastic %D value"
+          - name: data_type
+            description: "Type of data (indicator)"
+          - name: source
+            description: "Data source (twelve_data)"
+          - name: ingested_at
+            description: "Timestamp when data was ingested"
+            tests:
+              - not_null
+      
+      - name: alphavantage_quotes
+        description: "Real-time quotes from AlphaVantage via Kafka"
+        columns:
+          - name: symbol
+            description: "Stock symbol"
+            tests:
+              - not_null
+          - name: data_type
+            description: "Type of data (quote)"
+          - name: source
+            description: "Data source (alphavantage)"
+          - name: timestamp
+            description: "Quote timestamp"
+            tests:
+              - not_null
+          - name: open
+            description: "Opening price"
+          - name: high
+            description: "High price"
+          - name: low
+            description: "Low price"
+          - name: price
+            description: "Current price"
+            tests:
+              - not_null
+          - name: volume
+            description: "Trading volume"
+          - name: latest_trading_day
+            description: "Latest trading day"
+          - name: previous_close
+            description: "Previous close price"
+          - name: change
+            description: "Price change"
+          - name: change_percent
+            description: "Price change percentage"
+          - name: ingested_at
+            description: "Timestamp when data was ingested"
+            tests:
+              - not_null
+      
+      - name: alphavantage_intraday
+        description: "Intraday data from AlphaVantage via Kafka"
+        columns:
+          - name: symbol
+            description: "Stock symbol"
+            tests:
+              - not_null
+          - name: data_type
+            description: "Type of data (intraday)"
+          - name: interval
+            description: "Data interval (1min, 5min, 15min, etc.)"
+          - name: source
+            description: "Data source (alphavantage)"
+          - name: timestamp
+            description: "Data timestamp"
+            tests:
+              - not_null
+          - name: open
+            description: "Opening price"
+          - name: high
+            description: "High price"
+          - name: low
+            description: "Low price"
+          - name: close
+            description: "Closing price"
+          - name: volume
+            description: "Trading volume"
+          - name: ingested_at
+            description: "Timestamp when data was ingested"
+            tests:
+              - not_null
